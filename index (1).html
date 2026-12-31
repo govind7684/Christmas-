@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 ✨ Happy New Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 20%,#0f4a3a,#03140f 75%);color:#f6efd9;font:18px/1.45 'Jost',system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;pointer-events:none}
+main{position:relative;height:100%;max-width:440px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 24px 24px;display:flex;flex-direction:column;align-items:center;gap:18px;overflow:auto}
+main>:first-child{margin-top:auto}main>:last-child{margin-bottom:auto}main>*{flex:none;animation:up .7s backwards}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+h1,h2,b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+h1{font-size:clamp(80px,30vw,150px);line-height:1;background:linear-gradient(100deg,#8a6a1f 20%,#fff3c4 40%,#d4af37 60%,#8a6a1f 80%);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .7s,shine 3s linear infinite}
+@keyframes shine{to{background-position:250%}}
+h2{font-size:44px;line-height:1.05}b{display:block;font-size:42px;color:#e9c766;overflow-wrap:anywhere}
+input,button{font:500 17px 'Jost',system-ui,sans-serif;width:100%;max-width:300px;padding:15px;border:1px solid #d4af37;border-radius:3px;background:#062219;color:#fff3c4;text-align:center}
+button{background:linear-gradient(120deg,#d4af37,#fff3c4,#b8912c);color:#1c1503;letter-spacing:.15em;cursor:pointer}
+.area{position:relative;width:100%;height:46vh}.area button{position:absolute;width:70px;height:70px;border-radius:50%;padding:0;font-size:34px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}.grid button{height:76px;padding:0;font-size:32px;letter-spacing:0}
+#wheel{font-size:64px;min-height:96px}
+body{background:linear-gradient(135deg,#3a0ca3,#b5179e,#f77f00,#0a9396,#3a0ca3);background-size:400% 400%;animation:sky 14s ease infinite;color:#fff}
+@keyframes sky{50%{background-position:100% 100%}}
+main{height:calc(100% - 200px - env(safe-area-inset-bottom,0px))}
+#dock{position:relative;height:200px;max-width:356px;margin:auto;background:#0006}#dock iframe,#dock>div{width:100%;height:100%;border:0}
+input,button{border:2px solid #fff;border-radius:40px;background:#0005;color:#fff}
+button{background:linear-gradient(90deg,#ff006e,#fb5607,#ffbe0b);color:#fff;text-shadow:0 1px 3px #0008}
+.area canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border:2px solid #fff8;border-radius:18px;background:#0004;pointer-events:auto}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.pads button{height:80px;font-size:34px;opacity:.55}.pads button.lit{opacity:1;scale:1.08;box-shadow:0 0 30px #fff}
+body{display:flex;flex-direction:column}
+main{flex:1;min-height:0;height:auto;width:100%}
+#dock{flex:none;width:100%;height:0;overflow:hidden}#dock.on{height:200px}
+.wheelbox{position:relative;width:min(88vw,44vh,380px);aspect-ratio:1}
+.wheelbox canvas{position:static;width:100%;height:100%;border-radius:50%;border:8px solid #ffd700;box-shadow:0 0 40px #ffd700aa;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
+.wheelbox i{position:absolute;top:-16px;left:50%;translate:-50% 0;font-style:normal;font-size:40px;color:#fff;text-shadow:0 2px 6px #000;z-index:2}
+#res{font:600 30px/1.2 'Cormorant Garamond',serif;min-height:74px}
+.wish{width:100%;padding:22px 16px;border-radius:24px;border:3px solid transparent;background:linear-gradient(#1b0b3bee,#3a0a4aee) padding-box,linear-gradient(120deg,#ffd700,#ff006e,#00f5d4,#ffd700) border-box;box-shadow:0 0 40px #ff006e88;display:flex;flex-direction:column;gap:12px}
+.wish h2{color:#ffd9f0}.wish h1{font-size:clamp(70px,24vw,120px)}.wish p:nth-of-type(odd){color:#aef7ec}.wish p:nth-of-type(even){color:#ffe9a8}
+.wish p b{font-size:min(8.5vw,36px);white-space:nowrap}
+</style></head><body><canvas id="c"></canvas><main id="m">
+<h2>A New Year<br>Is Arriving</h2><h1>2027</h1><input id="n" maxlength="18" placeholder="Your name" aria-label="Your name"><button id="go">OPEN YOUR WISH</button>
+</main>
+<div id="dock"><div id="yt"></div></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),R=Math.random;let W,H,P=[],name='';
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
+function boom(px,py){const col=['#fff3c4','#d4af37','#6fe0b5','#fff'][R()*4|0];for(let i=0;i<60;i++){const a=R()*6.28,v=R()*6;P.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:40+R()*30,col})}}
+(function draw(){x.clearRect(0,0,W,H);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.dx;p.y+=p.dy;p.dx*=.96;p.dy=p.dy*.96+.07;x.globalAlpha=Math.min(1,p.l/30);x.fillStyle=p.col;x.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)})();
+function chime(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[523,659,784,1047,1319,1047,1568].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.18;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.2)})}catch(e){}}
+const show=()=>{for(let i=0;i<10;i++)setTimeout(()=>boom(R()*W,R()*H*.6),i*220)};
+$('go').onclick=()=>{name=$('n').value.trim();if(!name){$('n').focus();return}$('n').blur();
+ play();stars()};
+function wish(){
+ $('m').innerHTML='<div class="wish"><h2>Happy New Year</h2><h1>2027</h1><b id="who"></b><p>May this year bring you calm mornings, bold dreams and doors that open at the right time.</p><p>May your home stay full of laughter, your health stay strong and your hard work shine.</p><p>Here is to 365 new chances.</p><p>With love,<br><b>Govinda Sankar R</b></p></div><button id="again">CELEBRATE AGAIN</button>';
+ $('who').textContent='Dear '+name;$('m').scrollTop=0;$('again').onclick=show;show()}
+const view=h=>$('m').innerHTML=h;
+function stars(){view('<h2>Catch the Stars</h2><p id="sc">Slide your basket · 0 / 15</p><div class="area" id="a"><canvas id="g2"></canvas></div>');
+ const q=$('g2'),g=q.getContext('2d'),w=q.width=q.clientWidth,h=q.height=q.clientHeight;let bx=w/2,n=0,combo=0,items=[],t=0,msg='';
+ q.onpointerdown=q.onpointermove=e=>bx=e.clientX-q.getBoundingClientRect().left;
+ (function loop(){if(!q.isConnected)return;g.clearRect(0,0,w,h);
+  if(++t%28===0){const r=R();items.push({x:25+R()*(w-50),y:-20,v:2.2+n*.12,k:r<.18?'💣':r<.3?'🌟':'⭐'})}
+  g.textAlign='center';g.textBaseline='middle';
+  items=items.filter(i=>{i.y+=i.v;g.font=(i.k==='🌟'?44:32)+'px system-ui';g.fillText(i.k,i.x,i.y);
+   if(i.y>h-60&&i.y<h-15&&Math.abs(i.x-bx)<46){const bomb=i.k==='💣';combo=bomb?0:combo+1;const add=bomb?-3:i.k==='🌟'?3:combo>4?2:1;n=Math.max(0,n+add);msg=bomb?'Oops! -3':combo>4?'COMBO +'+add:'+'+add;const r=q.getBoundingClientRect();boom(r.left+i.x,r.top+i.y);$('sc').textContent='Slide your basket · '+Math.min(n,15)+' / 15';return false}
+   return i.y<h+20});
+  g.font='54px system-ui';g.fillText('🧺',bx,h-34);g.fillStyle='#fff';g.font='bold 20px system-ui';g.fillText(msg,w/2,24);
+  n>=15?setTimeout(wheel,600):requestAnimationFrame(loop)})()}
+function wheel(){view('<h2>Spin Your Luck</h2><div class="wheelbox"><i>▼</i><canvas id="wh" width="600" height="600"></canvas></div><p id="res">What will 2027 bring you?</p><button id="sp">SPIN THE WHEEL</button>');
+ const f=[['💰','WEALTH','Money flows in and your smart choices pay off'],['🚀','SUCCESS','A big leap forward is waiting for you'],['❤️','LOVE','Your year will be full of warmth and love'],['🏆','VICTORY','You will win the thing you have worked for'],['✈️','TRAVEL','New places and unforgettable stories'],['🧠','GENIUS','You will master something brilliant']];
+ const g=$('wh').getContext('2d'),col=['#ff006e','#8338ec','#3a86ff','#06d6a0','#ffbe0b','#fb5607'];g.translate(300,300);g.textAlign='center';
+ f.forEach((v,i)=>{g.save();g.rotate(i*Math.PI/3);g.beginPath();g.moveTo(0,0);g.arc(0,0,300,-Math.PI*2/3,-Math.PI/3);g.fillStyle=col[i];g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();g.font='70px system-ui';g.fillStyle='#fff';g.fillText(v[0],0,-205);g.font='bold 30px system-ui';g.fillText(v[1],0,-145);g.restore()});
+ g.beginPath();g.arc(0,0,52,0,7);g.fillStyle='#ffd700';g.fill();g.font='bold 34px Georgia';g.fillStyle='#3a0a4a';g.fillText('2027',0,12);
+ $('sp').onclick=()=>{const btn=$('sp'),k=R()*6|0;btn.disabled=true;$('res').textContent='Spinning…';$('wh').style.transform='rotate('+(2160-k*60)+'deg)';
+  setTimeout(()=>{if(!btn.isConnected)return;$('res').textContent=f[k][0]+' '+f[k][2];show();const n=document.createElement('button');n.textContent='OPEN MY FINAL WISH';n.onclick=wish;btn.replaceWith(n)},4400)}}
+onpointerdown=e=>boom(e.clientX,e.clientY);
+const START=11.5;let yt,ready=false,wanted=false;
+function play(){wanted=true;if(ready){yt.seekTo(START,true);yt.playVideo()}}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:'je2G2VWEbEU',playerVars:{playsinline:1,start:11,rel:0},events:{onReady:()=>{ready=true;document.getElementById('dock').classList.add('on');if(wanted)play()},onStateChange:e=>{if(e.data===0)play()}}})};
+</script></body></html>
